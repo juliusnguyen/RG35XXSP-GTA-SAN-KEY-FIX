@@ -1,0 +1,907 @@
+[launcher] controlfolder=/mnt/mmc/MUOS/PortMaster
+[launcher] sdl_controllerconfig=19000000010000000100000000010000,Deeplay-keys,a:b3,b:b4,x:b6,y:b5,leftshoulder:b7,rightshoulder:b8,lefttrigger:b12,righttrigger:b13,guide:b11,start:b10,back:b9,dpup:h0.1,dpleft:h0.8,dpright:h0.2,dpdown:h0.4,volumedown:b1,volumeup:b2,leftx:a0,lefty:a1,platform:Linux,
+[launcher] fix_dpad.py started PID=19447
+[setup] game_dir = /mnt/union/ROMS/Ports/gtasa
+[setup] scanning directory: /mnt/union/ROMS/Ports/gtasa
+[setup] file seen: gtasa
+[setup] file seen: gtasa.apk
+[setup] APK candidate found: gtasa.apk
+[setup] file seen: libbsd.so.0
+[setup] file seen: libbsd.so.0.10.0
+[setup] file seen: main.8.com.rockstargames.gtasa.obb
+[setup] file seen: patch.8.com.rockstargames.gtasa.obb
+[setup] file seen: gtasa.log
+[setup] file seen: assets
+[setup] file seen: libGTASA.so
+[setup] file seen: libc++_shared.so
+[setup] file seen: config_gtasa.txt
+[setup] file seen: savegames
+[setup] file seen: fix_dpad.py
+[setup] file seen: gta_sa.set
+[setup] file seen: CINFO.BIN
+[setup] file seen: GTASAsf10.b
+[setup] file seen: GTASAsf9.b
+[setup] file seen: GTASAsf1.b
+[setup] file seen: GTASAsf2.b
+[setup] file seen: gtasa.gptk
+[setup] file seen: amixer
+[setup] Total jobs queued: 0
+[setup] libc++_shared.so already present, skipping embed write
+gtasa: main() started
+[?] openal: wrote runtime config to /tmp/gtasa-alsoft-19870.conf
+[?] CWD = /mnt/union/ROMS/Ports/gtasa
+[?] CWD contents:
+[?]   f gtasa
+[?]   f gtasa.apk
+[?]   f libbsd.so.0
+[?]   f libbsd.so.0.10.0
+[?]   f main.8.com.rockstargames.gtasa.obb
+[?]   f patch.8.com.rockstargames.gtasa.obb
+[?]   f gtasa.log
+[?]   d assets
+[?]   f libGTASA.so
+[?]   f libc++_shared.so
+[?]   f config_gtasa.txt
+[?]   d savegames
+[?]   f fix_dpad.py
+[?]   f gta_sa.set
+[?]   f CINFO.BIN
+[?]   f GTASAsf10.b
+[?]   f GTASAsf9.b
+[?]   f GTASAsf1.b
+[?]   f GTASAsf2.b
+[?]   f gtasa.gptk
+[?]   f amixer
+[?] WARNING: No AUDIO/audio directory found!
+[?] assets/ contents:
+[?]   d assets/Fonts
+[?]   d assets/Text
+[?]   d assets/Textures
+[?]   f assets/assetfile.txt
+[?]   d assets/audio
+[?]   d assets/data
+[?]   d assets/images
+[?]   d assets/json
+[?]   f assets/scache.txt
+[?]   f assets/scache_small.txt
+[?]   f assets/scache_small_low.txt
+[?]   d assets/social club
+[?]   d assets/socialclub
+[?]   d assets/xml
+[?]   d assets/anim
+[?]   d assets/models
+[?]   f assets/stream.ini
+[?]   d assets/texdb
+[?]   f assets/version.txt
+[?] assets/audio/ contents:
+[?]   d assets/audio/android
+[?]   f assets/audio/audio_data.xml
+[?]   d assets/audio/CONFIG
+[?]   d assets/audio/SFX
+[?]   d assets/audio/STREAMS
+[?] symlinks: ok=0 fail=8 (FAT32=all fail=normal, game reads from OBB)
+[?] screen mode: 640x480
+[?] Linux mode: so_load will use mmap
+[?] cpplib: loading libc++_shared.so at 0x7fa0803000 -> 0x7fa0803000 (size=1344 KB)
+[?] cpplib: loaded 2523 symbols (919 defined funcs)
+[?] cpplib: code mapped and executable (Linux mprotect)
+[?] load base = 0x7f9cb46000
+[?] mpg123: linked to real libmpg123 (13/13 symbols bound)
+[?] so_resolve: cpplib resolved 0, missed 0
+[?] patch_game: disabling UseCloudSaves at 0x7f9d3a3df8
+[?] patch_game: forcing CHID::GetInputType() = 1 (joystick) at 0x7f9ce8d2c8
+[?] patch_game: hooking CPad::ConversationYesJustDown at 0x7f9d025fa0
+[?] patch_game: hooking CPad::ConversationNoJustDown at 0x7f9d02600c
+[?] patch_game: hooking CPad::ShiftTargetLeftJustDown at 0x7f9d024ad8 (L2 → prev target)
+[?] patch_game: hooking CPad::ShiftTargetRightJustDown at 0x7f9d024b74 (R2 → next target)
+[?] patch_game: hooking CTouchInterface::IsReleased at 0x7f9ceb5d1c
+[?] patch_game: hooking CPad::NextStationJustUp at 0x7f9d0244a8 (D-pad UP = next radio)
+[?] patch_game: hooking CPad::LastStationJustUp at 0x7f9d0244c4 (D-pad DOWN = prev radio)
+[?] patch_game: WARNING - StorageRootPath not found
+[?] patch_game: hooking OS_ThreadLaunch at 0x7f9ce67b78
+[?] patch_game: neutralizing SetRTPriority at 0x7f9ce5b71c
+[?] patch_game: neutralizing AND_SystemInitialize at 0x7f9ce655f0 (Vita strategy)
+[?] patch_game: ForceDownloadSkip set to 1 at 0x7f9d404770
+[?] patch_game: DownloadFileCount set to 0 at 0x7f9d404760
+[?] patch_game: neutralizing SetupDataDownload at 0x7f9ce98698
+[?] patch_game: neutralizing ProcessDataDownload at 0x7f9ce99054
+[?] patch_game: neutralizing DownloadThread at 0x7f9ce98c4c
+[?] patch_game: neutralizing MobileMenu::InitForDownload at 0x7f9ce9d5f0
+[?] patch_game: hooking IsFileDownloaded -> return 1 at 0x7f9ce98808
+[?] patch_game: neutralizing NeedsAmazonDownload at 0x7f9ce9850c
+[?] patch_game: neutralizing AND_FileUpdated at 0x7f9ce615b8
+[?] patch_game: neutralizing AND_BillingUpdate at 0x7f9ce65b34
+[?] patch_game: hooking OS_ScreenGetWidth at 0x7f9ce640b8
+[?] patch_game: hooking OS_ScreenGetHeight at 0x7f9ce640c8
+[?] patch_game: hooking NVEventQuitAndWait at 0x7f9ce70e44
+[?] patch_game: hooking ProcessEvents at 0x7f9ce64778
+[?] patch_game: resolved AND_GamepadUpdate at 0x7f9ce62cd4
+[?] patch_game: hooking OS_ThreadSetValue at 0x7f9ce67de0 (safe no-op)
+[?] patch_game: OALService at 0x7f9ce7fc5c (running normally with system OpenAL)
+[?] patch_game: neutralizing IsRemovedTrack at 0x7f9cfc10ec
+[?] patch_game: redirected 40 OpenAL functions to system libopenal
+[?] patch_game: opening evdev input devices (before SDL)
+[?] evdev: /dev/input/event0 name='axp2202-pek' has_keys=1 has_abs=0
+[?] evdev: /dev/input/event0 keys: gp=0 kbd=0 BTN_SOUTH=0 BTN_START=0 KEY_UP=0 KEY_ENTER=0
+[?] evdev: /dev/input/event0 ALL_KEYS=[110,111,113,116]
+[?] evdev: opened /dev/input/event0 name='axp2202-pek' gp=0 kbd=0 stk=0 vol_only=0 grab=-1(File exists) fd=200
+[?] evdev: /dev/input/event1 name='muOS-Keys' has_keys=1 has_abs=1
+[?] evdev: /dev/input/event1 keys: gp=1 kbd=0 BTN_SOUTH=1 BTN_START=1 KEY_UP=0 KEY_ENTER=0
+[?] evdev: /dev/input/event1 ALL_KEYS=[1,114,115,304,305,306,307,308,309,310,311,312,314,315,354]
+[?] evdev: /dev/input/event1 ABS_3 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event1 ABS_4 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event1 ABS_5 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event1 ABS_16 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event1 ABS_17 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event1 ALL_ABS=[3,4,5,16,17]
+[?] evdev: opened /dev/input/event1 name='muOS-Keys' gp=1 kbd=0 stk=1 vol_only=0 grab=-1(Device or resource busy) fd=201
+[?] evdev: /dev/input/event2 name='dierct-keys-polled' has_keys=1 has_abs=0
+[?] evdev: /dev/input/event2 keys: gp=0 kbd=1 BTN_SOUTH=0 BTN_START=0 KEY_UP=1 KEY_ENTER=0
+[?] evdev: /dev/input/event2 ALL_KEYS=[20,25,29,30,31,33,38,46,47,103,104,105,106,108,109,114,115]
+[?] evdev: opened /dev/input/event2 name='dierct-keys-polled' gp=0 kbd=1 stk=0 vol_only=0 grab=-1(Device or resource busy) fd=202
+[?] evdev: /dev/input/event3 name='Deeplay-keys' has_keys=1 has_abs=1
+[?] evdev: /dev/input/event3 keys: gp=1 kbd=0 BTN_SOUTH=1 BTN_START=1 KEY_UP=0 KEY_ENTER=0
+[?] evdev: /dev/input/event3 ALL_KEYS=[1,114,115,304,305,306,307,308,309,310,311,312,313,314,315,354]
+[?] evdev: /dev/input/event3 ABS_0 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event3 ABS_1 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event3 ABS_2 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event3 ABS_3 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event3 ABS_4 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event3 ABS_5 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event3 ABS_16 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event3 ABS_17 min=-1 max=1 flat=0 boot=0 rest=0
+[?] evdev: /dev/input/event3 ALL_ABS=[0,1,2,3,4,5,16,17]
+[?] evdev: opened /dev/input/event3 name='Deeplay-keys' gp=1 kbd=0 stk=1 vol_only=0 grab=0(ok) fd=203
+[?] evdev: total 4 input devices opened
+[?] =================== INPUT PROFILE ===================
+[?] [GTASA-PROFILE] device='muOS-Keys' profile=R36S
+[?] [GTASA-PROFILE] R36S/ArkOS detected — R36S layout:
+[?] [GTASA-PROFILE]   A=304 B=305 Y=307 X=308 L1=310 R1=311 L2=312 R2=313
+[?] [GTASA-PROFILE]   LX=ABS_X(0) LY=ABS_Y(1) RX=ABS_RX(3) RY=ABS_RY(4)
+[?] =====================================================
+[?] jni_init: skipping Bully offsets to avoid corruption.
+[?] jni_init: srp=(nil) implIsInit=0x7f9d827774 suspended=(nil) canRender=(nil) egl(d/s/c)=(nil)/(nil)/(nil)
+[?] jni_init: gamepad cb down=(nil) up=(nil) axes=(nil) count=(nil)
+[?] jni_init: gamepad cache slots=(nil) lib_state=0x7f9d3fba70
+[?] jni_init: GetPad=0x7f9d021628
+[?] jni_init: AND_FileUpdated=0x7f9ce615b8 async_head=(nil)
+[?] === GTA VC ARKOS FIX v7 ===
+[?] patch_game_post_finalize: scheduling functions suppressed in GOT using so_find_rel_addr
+[?] post_finalize: ForceDownloadSkip = 1
+[?] post_finalize: DownloadFileCount = 0
+[?] === GTA VC ARKOS FIX v7 ===
+[M] jni_start: IsAndroidPaused set to 0 at 0x7f9d3a3c5c
+[M] jni_start: initializing EGL...
+[M] EGL/SDL2: drawable size 640x480
+[M] EGL/SDL2: forcing sentinel mode (SDL2 owns KMSDRM pageflip)
+[M] EGL/SDL2: display=0x1 surface=0x1 context=0x1
+[M] GL_EXTENSIONS: GL_ARM_rgba8 GL_ARM_mali_shader_binary GL_OES_depth24 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_packed_depth_stencil GL_OES_rgb8_rgba8 GL_EXT_read_format_bgra GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_standard_derivatives GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_texture_npot GL_OES_vertex_half_float GL_OES_required_internalformat GL_OES_vertex_array_object GL_OES_mapbuffer GL_EXT_texture_format_BGRA8888 GL_EXT_texture_rg GL_EXT_texture_type_2_10_10_10_REV GL_OES_fbo_render_mipmap GL_OES_element_index_uint GL_EXT_shadow_samplers GL_OES_texture_compression_astc GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_hdr GL_KHR_texture_compression_astc_sliced_3d GL_EXT_texture_compression_astc_decode_mode GL_EXT_texture_compression_astc_decode_mode_rgb9e5 GL_KHR_debug GL_EXT_occlusion_query_boolean GL_EXT_disjoint_timer_query GL_EXT_blend_minmax GL_EXT_discard_framebuffer GL_OES_get_program_binary GL_OES_texture_3D GL_EXT_texture_storage GL_EXT_multisampled_render_to_texture GL_EXT_multisampled_render_to_texture2 GL_OES_surfaceless_context GL_OES_texture_stencil8 GL_EXT_shader_pixel_local_storage GL_ARM_shader_framebuffer_fetch GL_ARM_shader_framebuffer_fetch_depth_stencil GL_ARM_mali_program_binary GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_OES_texture_storage_multisample_2d_array GL_OES_shader_image_atomic GL_EXT_robustness GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed GL_EXT_texture_border_clamp GL_OES_texture_border_clamp GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array GL_OES_sample_variables GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks GL_OES_shader_io_blocks GL_EXT_tessellation_shader GL_OES_tessellation_shader GL_EXT_primitive_bounding_box GL_OES_primitive_bounding_box GL_EXT_geometry_shader GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image GL_EXT_shader_non_constant_global_initializers GL_EXT_color_buffer_half_float GL_EXT_color_buffer_float GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2 GL_OVR_multiview_multisampled_render_to_texture GL_KHR_robustness GL_KHR_robust_buffer_access_behavior GL_EXT_draw_elements_base_vertex GL_OES_draw_elements_base_vertex GL_EXT_buffer_storage 
+[M] jni_start: EGL initialized (display=0x1, surface=0x1, context=0x1)
+[M] jni_start: calling JNI_OnLoad...
+[M] __android_log_print: tag=NVEvent, fmt=JNI_OnLoad called
+[M] NVEvent: JNI_OnLoad called
+[M] FindClass: com/nvidia/devtech/NvEventQueueActivity
+[M] RegisterNatives: registering 13 methods for class 0x555636b288
+[M]   [0] init (Z)Z -> 0x7f9ce6e1d0
+[M]   [1] touchEvent (IIILandroid/view/MotionEvent;)Z -> 0x7f9ce704a0
+[M]   ^^^ mapped to saved_NVTouchEvent
+[M]   [2] multiTouchEvent (IIIIIILandroid/view/MotionEvent;)Z -> 0x7f9ce706d4
+[M]   [3] multiTouchEvent4 (IIIIIIIIIILandroid/view/MotionEvent;)Z -> 0x7f9ce70b10
+[M]   [4] keyEvent (IIIILandroid/view/KeyEvent;)Z -> 0x7f9ce70b18
+[M]   [5] accelerometerEvent (FFF)Z -> 0x7f9ce70d18
+[M]   [6] cleanup ()V -> 0x7f9ce70d64
+[M]   [7] setWindowSize (II)V -> 0x7f9ce70e18
+[M]   ^^^ mapped to saved_NVEventSetWindowSize
+[M]   [8] quitAndWait ()V -> 0x7f9ce70e44
+[M]   [9] resumeEvent ()V -> 0x7f9ce70ef0
+[M]   ^^^ mapped to saved_NVEventResume
+[M]   [10] pauseEvent ()V -> 0x7f9ce70f90
+[M]   [11] imeClosed ()V -> 0x7f9ce6de68
+[M]   [12] lowMemoryEvent ()V -> 0x7f9ce71030
+[M] __android_log_print: tag=NVEvent, fmt=RegisterNatives %d
+[M] NVEvent: RegisterNatives 13
+[M] jni_start: JNI_OnLoad returned 0x00010004
+[M] jni_start: SKIPPING jniNvAPKInit (Vita strategy — filesystem fallback)
+[M] jni_start: calling init — game loop runs inside (Vita-style)...
+[M] NewGlobalRef: 0x555636a278
+[M] __android_log_print: tag=NVEvent, fmt=Thiz NewGlobalRef: 0x%p
+[M] NVEvent: Thiz NewGlobalRef: 0x0x555636a278
+[M] __android_log_print: tag=NVEvent, fmt=initMap
+[M] NVEvent: initMap
+[M] FindClass: android/view/KeyEvent
+[M] __android_log_print: tag=NVEvent, fmt=file methods
+[M] NVEvent: file methods
+[M] FindClass: com/nvidia/devtech/NvEventQueueActivity
+[M] FindClass: com/nvidia/devtech/NvEventQueueActivity$RawData
+[M] GetFieldID: length I
+[M] GetFieldID: data [B
+[M] __android_log_print: tag=NVEvent, fmt=texture methods
+[M] NVEvent: texture methods
+[M] FindClass: com/nvidia/devtech/NvEventQueueActivity$RawTexture
+[M] GetFieldID: width I
+[M] GetFieldID: height I
+[M] GetFieldID: data [B
+[M] __android_log_print: tag=NVEvent, fmt=Leave NVEventInit
+[M] NVEvent: Leave NVEventInit
+[M] __android_log_print: tag=WarGamepad, fmt=JNI Init
+[M] WarGamepad: JNI Init
+[M] FindClass: com/wardrumstudios/utils/WarGamepad
+[M] RegisterNatives: registering 1 methods for class 0x555636bc88
+[M]   [13] processTouchpadAsPointer (Landroid/view/ViewParent;Z)Z -> 0x7f9ce7856c
+[M] GetMethodID: unresolved -> STUB 3961 (GetGamepadTrack (III)I)
+[M] __android_log_print: tag=WarGamepad, fmt=JNI Done Init
+[M] WarGamepad: JNI Done Init
+[M] __android_log_print: tag=OSWrapper, fmt=JNI Init (Billing)
+[M] OSWrapper: JNI Init (Billing)
+[M] FindClass: com/wardrumstudios/utils/WarBilling
+[M] RegisterNatives: registering 2 methods for class 0x555636be88
+[M]   [14] notifyChange (Ljava/lang/String;I)V -> 0x7f9ce797e8
+[M]   [15] changeConnection (Z)V -> 0x7f9ce798c4
+[M] GetMethodID: unresolved -> STUB 2257 (AddSKU (Ljava/lang/String;)V)
+[M] GetMethodID: unresolved -> STUB 2858 (InitBilling ()Z)
+[M] GetMethodID: unresolved -> STUB 3609 (RequestPurchase (Ljava/lang/String;)Z)
+[M] GetMethodID: unresolved -> STUB 2911 (LocalizedPrice (Ljava/lang/String;)Ljava/lang/String;)
+[M] GetMethodID: unresolved -> STUB 4043 (SetBillingKey (Ljava/lang/String;)V)
+[M] __android_log_print: tag=OSWrapper, fmt=JNI Init Done (Billing)
+[M] OSWrapper: JNI Init Done (Billing)
+[M] FindClass: com/wardrumstudios/utils/WarMedia
+[M] GetMethodID: unresolved -> STUB 3911 (ShowKeyboard (I)V)
+[M] GetMethodID: unresolved -> STUB 2737 (IsKeyboardShown ()Z)
+[M] FindClass: com/wardrumstudios/utils/WarHttp
+[M] NewGlobalRef: 0x555636c288
+[M] GetMethodID: unresolved -> STUB 3285 (HttpGet (Ljava/lang/String;)Ljava/lang/String;)
+[M] GetMethodID: unresolved -> STUB 4027 (HttpPost (Ljava/lang/String;)Ljava/lang/String;)
+[M] FindClass: com/wardrumstudios/utils/WarMedia
+[M] GetMethodID: unresolved -> STUB 2877 (OBFU_GetDeviceID ()Ljava/lang/String;)
+[M] GetMethodID: unresolved -> STUB 3634 (IsAppInstalled (Ljava/lang/String;)Z)
+[M] GetMethodID: unresolved -> STUB 2585 (MovieKeepAspectRatio (Z)V)
+[M] GetMethodID: unresolved -> STUB 3846 (MovieSetText (Ljava/lang/String;ZZ)V)
+[M] GetMethodID: unresolved -> STUB 2576 (MovieDisplayText (Z)V)
+[M] GetMethodID: unresolved -> STUB 2177 (MovieClearText (Z)V)
+[M] GetMethodID: unresolved -> STUB 3854 (MovieSetTextScale (I)V)
+[M] GetMethodID: unresolved -> STUB 3335 (SendTimedStatEventEnd (Ljava/lang/String;)V)
+[M] GetMethodID: unresolved -> STUB 2332 (GetLowThreshhold ()I)
+[M] GetMethodID: unresolved -> STUB 3151 (GetScreenWidthInches ()F)
+[M] GetMethodID: unresolved -> STUB 3863 (CreateTextBox (IIIII)V)
+[M] GetMethodID: unresolved -> STUB 2294 (ConvertToBitmap ([BI)Z)
+[M] GetMethodID: unresolved -> STUB 2985 (VibratePhoneEffect (I)V)
+[M] __android_log_print: tag=NVEvent, fmt=Calling NVEventAppInit
+[M] NVEvent: Calling NVEventAppInit
+[M] AttachCurrentThread: env=0x555676b340 (thread 0x7fa0a9a020)
+[M] __android_log_print: tag=OSWrapper, fmt=AttachCurrentThread: %d, 0x%p
+[M] OSWrapper: AttachCurrentThread: 0, 0x0x555676b340
+[M] FindClass: com/nvidia/devtech/NvUtil
+[M] GetStaticMethodID: getInstance ()Lcom/nvidia/devtech/NvUtil;
+[M] CallStaticObjectMethodV: methodID 100 (getInstance)
+[M] NewStringUTF: STORAGE_ROOT
+[M] getAppLocalValue: STORAGE_ROOT
+[M] NewStringUTF: STORAGE_ROOT_BASE
+[M] getAppLocalValue: STORAGE_ROOT_BASE
+[M] __android_log_print: tag=OSWrapper, fmt=Storage root is %s
+[M] OSWrapper: Storage root is .
+[M] FindClass: com/nvidia/devtech/NvEventQueueActivity
+[M] CallBooleanMethodV: ID=40 (getSupportPauseResume) obj=0x555636a278
+[M] __android_log_print: tag=NVEvent, fmt=spawning thread support supportPauseResume %d
+[M] NVEvent: spawning thread support supportPauseResume 0
+[M] __android_log_print: tag=NVEvent, fmt=No app jni
+[M] NVEvent: No app jni
+[M] pthread_create_fake: running NVEventAppMain synchronously
+[M] FindClass: java/lang/Thread
+[M] GetStaticMethodID: currentThread ()Ljava/lang/Thread;
+[M] CallStaticObjectMethodV: methodID 101 (currentThread)
+[M] NewStringUTF: NVEvent
+[M] JNI setName(NVEvent)
+[M] NewStringUTF: IsAmazonBuild
+[M] NewStringUTF: 
+[M] CallBooleanMethodV: ID=74 (ServiceAppCommand) obj=0x555636a278
+[M] ServiceAppCommand: IsAmazonBuild = 
+[M] GetDeviceInfo: index=1
+[M] CallBooleanMethodV: ID=10 (InitEGLAndGLES2) obj=0x555636a278
+[M] InitEGLAndGLES2: EGL already initialized, returning success
+[M] CallBooleanMethodV: ID=12 (makeCurrent) obj=0x555636a278
+[M] makeCurrent: acquiring EGL context on current thread
+[M] NewStringUTF: ForceGermanBuild
+[M] NewStringUTF: 
+[M] CallBooleanMethodV: ID=74 (ServiceAppCommand) obj=0x555636a278
+[M] ServiceAppCommand: ForceGermanBuild = 
+[M] CallBooleanMethodV: ID=55 (isWiFiAvailable) obj=0x555636a278
+[M] CallBooleanMethodV: ID=13 (unMakeCurrent) obj=0x555636a278
+[M] unMakeCurrent: releasing EGL context from current thread
+[M] FileGetArchiveName: type=1
+[M] AAssetManager_open_wrapper: BLOCKED OBB 'main.obb' (forcing fopen fallback)
+[M] fopen: BLOCKED OBB "./main.obb" (#1)
+[M] free_wrapper: skip untracked ptr=0x558f1c1010 caller=0x7f9ce61bdc
+[M] free_wrapper: skip untracked ptr=0x558f1c0ee0 caller=0x7f9ce6cd5c
+[M] FileGetArchiveName: type=2
+[M] AAssetManager_open_wrapper: BLOCKED OBB 'patch.obb' (forcing fopen fallback)
+[M] fopen: BLOCKED OBB "./patch.obb" (#2)
+[M] free_wrapper: skip untracked ptr=0x558f1c1220 caller=0x7f9ce61bdc
+[M] free_wrapper: skip untracked ptr=0x558f1c10f0 caller=0x7f9ce6cd5c
+[M] NewStringUTF: IsAmazonBuild
+[M] NewStringUTF: 
+[M] CallBooleanMethodV: ID=74 (ServiceAppCommand) obj=0x555636a278
+[M] ServiceAppCommand: IsAmazonBuild = 
+[M] OS_ThreadLaunch: 'CdStream' (original priority requested: 3)
+[G] os_thread_entry: thread 'CdStream' started
+[M] AAssetManager_open_wrapper: opened assets/TEXT/AMERICAN.GXT (size=1339196)
+[G] sem_wait: sem=0x558f1c1500 (call #1) BLOCKING...
+[M] free_wrapper: ignoring path-like ptr=0x558f1c1b30 text="TEXT/AMERICAN.GXT"
+[M] free_wrapper: skip untracked ptr=0x558f1c1af0 caller=0x7f9ce62144
+[M] fopen: "./gta_sa.set" mode=rb -> 0x558ee7a310 (#3)
+[M] free_wrapper: ignoring path-like ptr=0x558f1c1b60 text="./gta_sa.set"
+[M] free_wrapper: skip untracked ptr=0x558f1c1ba0 caller=0x7f9ce62144
+[M] CallBooleanMethodV: ID=12 (makeCurrent) obj=0x555636a278
+[M] makeCurrent: acquiring EGL context on current thread
+[M] CallBooleanMethodV: ID=13 (unMakeCurrent) obj=0x555636a278
+[M] unMakeCurrent: releasing EGL context from current thread
+[M] OS_ThreadLaunch: 'RenderQueue' (original priority requested: 3)
+[M] OS_ThreadLaunch: detected main engine thread, setting g_gamemain_alive = 1
+[M] sem_wait: sem=0x558f1c1b80 (call #2) BLOCKING...
+[G] os_thread_entry: thread 'RenderQueue' started
+[G] AttachCurrentThread: env=0x555676c340 (thread 0x7f9bb1d120)
+[G] __android_log_print: tag=OSWrapper, fmt=AttachCurrentThread: %d, 0x%p
+[G] OSWrapper: AttachCurrentThread: 0, 0x0x555676c340
+[G] makeCurrent: acquiring EGL context on current thread
+[G] sem_post: sem=0x558f1c1b80 (call #1)
+[M] sem_wait: sem=0x558f1c1b80 (call #2) RETURNED 0
+[M] AAssetManager_open_wrapper: opened assets/models/coll/peds.col (size=21477)
+[M] free_wrapper: ignoring path-like ptr=0x558f377c40 text="models/coll/peds.col"
+[M] AAssetManager_open_wrapper: opened assets/texdb/mobile/mobile.txt (size=14502)
+[M] free_wrapper: ignoring path-like ptr=0x558f3cba90 text="texdb/mobile/mobile.txt"
+[M] AAssetManager_open_wrapper: opened assets/texdb/mobile/mobile.etc.tmb (size=3940)
+[M] free_wrapper: ignoring path-like ptr=0x558f3d1130 text="texdb/mobile/mobile.etc.tmb"
+[M] AAssetManager_open_wrapper: opened assets/texdb/mobile/mobile.etc.dat (size=8712314)
+[M] free_wrapper: ignoring path-like ptr=0x558f3d16d0 text="texdb/mobile/mobile.etc.dat"
+[M] AAssetManager_open_wrapper: opened assets/texdb/mobile/mobile.etc.toc (size=792)
+[M] free_wrapper: ignoring path-like ptr=0x558f3d1760 text="texdb/mobile/mobile.etc.toc"
+[M] AAssetManager_open_wrapper: opened assets/texdb/txd/txd.txt (size=43193)
+[M] free_wrapper: ignoring path-like ptr=0x558f3d1f90 text="texdb/txd/txd.txt"
+[M] AAssetManager_open_wrapper: opened assets/texdb/txd/txd.etc.tmb (size=49460)
+[M] free_wrapper: ignoring path-like ptr=0x558f3e2a70 text="texdb/txd/txd.etc.tmb"
+[M] AAssetManager_open_wrapper: opened assets/texdb/txd/txd.etc.dat (size=9422056)
+[M] free_wrapper: ignoring path-like ptr=0x558f3e2b50 text="texdb/txd/txd.etc.dat"
+[M] AAssetManager_open_wrapper: opened assets/texdb/txd/txd.etc.toc (size=2376)
+[M] free_wrapper: ignoring path-like ptr=0x558f3e3bf0 text="texdb/txd/txd.etc.toc"
+[M] AAssetManager_open_wrapper: opened assets/texdb/gta3/gta3.txt (size=792665)
+[M] free_wrapper: ignoring path-like ptr=0x558f3e48d0 text="texdb/gta3/gta3.txt"
+[M] AAssetManager_open_wrapper: opened assets/texdb/gta3/gta3.etc.tmb (size=575452)
+[M] free_wrapper: ignoring path-like ptr=0x558f52b750 text="texdb/gta3/gta3.etc.tmb"
+[M] AAssetManager_open_wrapper: opened assets/texdb/gta3/gta3.etc.dat (size=185725552)
+[M] free_wrapper: ignoring path-like ptr=0x558f52b830 text="texdb/gta3/gta3.etc.dat"
+[M] AAssetManager_open_wrapper: opened assets/texdb/gta3/gta3.etc.toc (size=49784)
+[M] free_wrapper: ignoring path-like ptr=0x558f52b8c0 text="texdb/gta3/gta3.etc.toc"
+[M] AAssetManager_open_wrapper: opened assets/texdb/gta_int/gta_int.txt (size=159541)
+[M] free_wrapper: ignoring path-like ptr=0x558f52bc50 text="texdb/gta_int/gta_int.txt"
+[M] AAssetManager_open_wrapper: opened assets/texdb/gta_int/gta_int.etc.tmb (size=141674)
+[M] free_wrapper: ignoring path-like ptr=0x558f4af550 text="texdb/gta_int/gta_int.etc.tmb"
+[M] AAssetManager_open_wrapper: opened assets/texdb/gta_int/gta_int.etc.dat (size=48441188)
+[M] free_wrapper: ignoring path-like ptr=0x558f4bbf80 text="texdb/gta_int/gta_int.etc.dat"
+[M] AAssetManager_open_wrapper: opened assets/texdb/gta_int/gta_int.etc.toc (size=10168)
+[M] free_wrapper: ignoring path-like ptr=0x558f4bd020 text="texdb/gta_int/gta_int.etc.toc"
+[M] AAssetManager_open_wrapper: opened assets/texdb/cutscene/cutscene.txt (size=24626)
+[M] free_wrapper: ignoring path-like ptr=0x558f4bfb70 text="texdb/cutscene/cutscene.txt"
+[M] AAssetManager_open_wrapper: opened assets/texdb/cutscene/cutscene.etc.tmb (size=20784)
+[M] free_wrapper: ignoring path-like ptr=0x558f49ea30 text="texdb/cutscene/cutscene.etc.tmb"
+[M] AAssetManager_open_wrapper: opened assets/texdb/cutscene/cutscene.etc.dat (size=5482370)
+[M] free_wrapper: ignoring path-like ptr=0x558f49eb20 text="texdb/cutscene/cutscene.etc.dat"
+[M] AAssetManager_open_wrapper: opened assets/texdb/cutscene/cutscene.etc.toc (size=1628)
+[M] free_wrapper: ignoring path-like ptr=0x558f46b050 text="texdb/cutscene/cutscene.etc.toc"
+[M] AAssetManager_open_wrapper: opened assets/texdb/player/player.txt (size=27810)
+[M] free_wrapper: ignoring path-like ptr=0x558f3d1f60 text="texdb/player/player.txt"
+[M] AAssetManager_open_wrapper: opened assets/texdb/player/player.pvr.tmb (size=6940)
+[M] free_wrapper: ignoring path-like ptr=0x558f415d30 text="texdb/player/player.pvr.tmb"
+[M] AAssetManager_open_wrapper: opened assets/texdb/player/player.pvr.dat (size=6569414)
+[M] free_wrapper: ignoring path-like ptr=0x558f415e70 text="texdb/player/player.pvr.dat"
+[M] AAssetManager_open_wrapper: opened assets/texdb/player/player.pvr.toc (size=1580)
+[M] AAssetManager_open_wrapper: opened assets/texdb/menu/menu.txt (size=3342)
+[M] AAssetManager_open_wrapper: opened assets/texdb/menu/menu.pvr.tmb (size=860)
+[M] AAssetManager_open_wrapper: opened assets/texdb/menu/menu.pvr.dat (size=10822324)
+[M] AAssetManager_open_wrapper: opened assets/texdb/menu/menu.pvr.toc (size=176)
+[M] sem_wait: sem=0x558f1c1b80 (call #3) BLOCKING...
+[G] sem_post: sem=0x558f1c1b80 (call #2)
+[M] sem_wait: sem=0x558f1c1b80 (call #3) RETURNED 0
+[M] sem_wait: sem=0x558f1c1b80 (call #4) BLOCKING...
+[G] sem_post: sem=0x558f1c1b80 (call #3)
+[M] sem_wait: sem=0x558f1c1b80 (call #4) RETURNED 0
+[M] AAssetManager_open_wrapper: opened assets/DATA/FONTS.DAT (size=3576)
+[M] ProcessEvents_hook: call #1
+[M] evdev_poll[0]: fd=200 F_GETFL=133120(ok)
+[M] evdev_poll[1]: fd=201 F_GETFL=133120(ok)
+[M] evdev_poll[2]: fd=202 F_GETFL=133120(ok)
+[M] evdev_poll[3]: fd=203 F_GETFL=133120(ok)
+[M] evdev[0]: fd=200 got=0 errno=11(Resource temporarily unavailable)
+[M] evdev[1]: fd=201 got=0 errno=11(Resource temporarily unavailable)
+[M] evdev[2]: fd=202 got=0 errno=11(Resource temporarily unavailable)
+[M] SDL_event: type=0x200
+[M] SDL_event: type=0x200
+[M] SDL_event: type=0x200
+[M] SDL_event: type=0x400
+[M] SDL_event: type=0x200
+[M] sdl_gamepad: calling SDL_InitSubSystem(EVENTS only, no JOYSTICK)
+[M] sdl_gamepad: events subsystem OK
+[M] gamepad_sample: btns=0x0 connected=1 evdev=4
+[M] GetGamepadType: port=0 connected=1 ret=8
+[M] gamepad_sample: btns=0x0 connected=1 evdev=4
+[M] GetGamepadType: port=0 connected=1 ret=8
+[M] gamepad_sample: btns=0x0 connected=1 evdev=4
+[M] GetGamepadButtons: pad=0 connected=1 buttons=0x0 mask=0x0
+[M] gamepad_sample: btns=0x0 connected=1 evdev=4
+[M] gamepad_sample: btns=0x0 connected=1 evdev=4
+[M] GetGamepadType: port=1 connected=1 ret=8
+[M] GetGamepadType: port=1 connected=1 ret=8
+[M] GetGamepadButtons: pad=1 connected=1 buttons=0x0 mask=0x0
+[M] GetGamepadType: port=2 connected=1 ret=8
+[M] GetGamepadButtons: pad=2 connected=1 buttons=0x0 mask=0x0
+[M] GetGamepadButtons: pad=3 connected=1 buttons=0x0 mask=0x0
+[M] unMakeCurrent: releasing EGL context from current thread
+[M] OS_ThreadLaunch: 'MainThread' (original priority requested: 2)
+[M] OS_ThreadLaunch: detected main engine thread, setting g_gamemain_alive = 1
+[G] os_thread_entry: thread 'MainThread' started
+[G] AAssetManager_open_wrapper: opened assets/TEXT/AMERICAN.GXT (size=1339196)
+[G] AAssetManager_open_wrapper: opened assets/data/TouchDefaultPhone3x2.cfg (size=10912)
+[G] fopen: remap FAILED for "./Adjustable.cfg" (rc=-1)
+[G] fopen: "./Adjustable.cfg" mode=rb -> (nil) (#4)
+[G] AAssetManager_open_wrapper: opened assets/data/ShopUVs.dat (size=30509)
+[G] AAssetManager_open_wrapper: opened assets/DATA/HANDLING.CFG (size=64532)
+[G] AAssetManager_open_wrapper: opened assets/data/surface.dat (size=576)
+[G] AAssetManager_open_wrapper: opened assets/data/surfinfo.dat (size=28106)
+[G] AAssetManager_open_wrapper: opened assets/data/surfaud.dat (size=6530)
+[G] AAssetManager_open_wrapper: opened assets/DATA/PEDSTATS.DAT (size=3604)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/PedEvent.txt (size=1298)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/allowed/RANDOM.ped (size=4142)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/allowed/m_norm.ped (size=4142)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/allowed/m_plyr.ped (size=2000)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/allowed/RANDOM.grp (size=4623)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/allowed/MISSION.grp (size=2758)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/allowed/GangMbr.ped (size=6194)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/allowed/Cop.ped (size=4908)
+[G] AAssetManager_open_wrapper: opened assets/data/decision/allowed/R_Norm.ped (size=6450)
+[G] OS_ThreadLaunch: 'BankLoader' (original priority requested: 0)
+[G] os_thread_entry: thread 'BankLoader' started
+[G] sem_wait: sem=0x7f90001f80 (call #5) BLOCKING...
+[G] OS_ThreadLaunch: 'StreamThread' (original priority requested: 1)
+[G] os_thread_entry: thread 'StreamThread' started
+[G] sem_post: sem=0x7f901c9730 (call #4)
+[G] sem_post: sem=0x7f90001f80 (call #5)
+[G] sem_wait: sem=0x7f90001f80 (call #5) RETURNED 0
+[G] AttachCurrentThread: env=0x555676d340 (thread 0x7f9b30d120)
+[G] __android_log_print: tag=OSWrapper, fmt=AttachCurrentThread: %d, 0x%p
+[G] OSWrapper: AttachCurrentThread: 0, 0x0x555676d340
+[G] NewStringUTF: resetinput
+[G] ServiceAppCommand: resetinput = (null)
+[G] fopen: "./GTASAsf10.b" mode=rb -> 0x7f901ab230 (#5)
+[G] NewStringUTF: SetLocale
+[G] NewStringUTF: en
+[G] ServiceAppCommand: SetLocale = en
+[G] hid_build: BUILD_TAG=2026-05-01_v11 RG34-AB-letter+SDL-no-sigh
+[G] hid_resolve: load_base=0x7f9cb46000 inst_pp=0x7f9d4046f0 (dyn=1) addmap=0x7f9ce8dd54 (dyn=1)
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] swapBuffers: frame #1
+[G]   VmSize:	  854612 kB
+[G]   VmRSS:	   95112 kB
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x0 mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x0 mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x0 mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x0 mask=0x0
+[G] gamepad: count=1 connected=1
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] swapBuffers: frame #2
+[G]   VmSize:	  856340 kB
+[G]   VmRSS:	   96112 kB
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x0 mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x0 mask=0x0
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] swapBuffers: frame #3
+[G]   VmSize:	  856340 kB
+[G]   VmRSS:	   96112 kB
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] swapBuffers: frame #4
+[G]   VmSize:	  856340 kB
+[G]   VmRSS:	   96376 kB
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] swapBuffers: frame #5
+[G]   VmSize:	  856340 kB
+[G]   VmRSS:	   96640 kB
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] hid_diag: slots[0..3]=(nil),(nil),(nil),(nil) chosen=-1
+[G] evdev[3]: type=3 code=0(0x0) val=1
+[G] evdev: ABS code=0 val=1
+[G] evdev[3]: type=3 code=16(0x10) val=1
+[G] evdev: ABS code=16 val=1
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x800 connected=1 evdev=4
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] gamepad: down right -> 11
+[G] FindClass: android/view/MotionEvent
+[G] gamepad: nv-touch down @ (416,360) [dpad-right]
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] hid: extra bindings added on slot 0 (inst=0x7f9065b9b0), mirrored to all slots — L2/R2 → NEXT/PREV target, D-pad LEFT/RIGHT → gym, A/B/X → gym/bet
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] GetDeviceInfo: index=1
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] GetDeviceInfo: index=1
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] evdev[3]: type=3 code=0(0x0) val=0
+[G] evdev: ABS code=0 val=0
+[G] evdev[3]: type=3 code=16(0x10) val=0
+[G] evdev: ABS code=16 val=0
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up right -> 11
+[G] gamepad: nv-touch up @ (416,360) [dpad-right]
+[G] evdev[3]: type=3 code=0(0x0) val=-1
+[G] evdev: ABS code=0 val=-1
+[G] evdev[3]: type=3 code=16(0x10) val=-1
+[G] evdev: ABS code=16 val=-1
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x400 connected=1 evdev=4
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x1000 mask=0x0
+[G] gamepad: down left -> 10
+[G] gamepad: nv-touch down @ (224,360) [dpad-left]
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x1000 mask=0x0
+[G] evdev[3]: type=3 code=0(0x0) val=0
+[G] evdev: ABS code=0 val=0
+[G] evdev[3]: type=3 code=16(0x10) val=0
+[G] evdev: ABS code=16 val=0
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up left -> 10
+[G] gamepad: nv-touch up @ (224,360) [dpad-left]
+[G] evdev[3]: type=3 code=0(0x0) val=1
+[G] evdev: ABS code=0 val=1
+[G] evdev[3]: type=3 code=16(0x10) val=1
+[G] evdev: ABS code=16 val=1
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x800 connected=1 evdev=4
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] gamepad: down right -> 11
+[G] gamepad: nv-touch down @ (416,360) [dpad-right]
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] evdev[3]: type=3 code=0(0x0) val=0
+[G] evdev: ABS code=0 val=0
+[G] evdev[3]: type=3 code=16(0x10) val=0
+[G] evdev: ABS code=16 val=0
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up right -> 11
+[G] gamepad: nv-touch up @ (416,360) [dpad-right]
+[G] evdev[3]: type=3 code=0(0x0) val=1
+[G] evdev: ABS code=0 val=1
+[G] evdev[3]: type=3 code=16(0x10) val=1
+[G] evdev: ABS code=16 val=1
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x800 connected=1 evdev=4
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] gamepad: down right -> 11
+[G] gamepad: nv-touch down @ (416,360) [dpad-right]
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] evdev[3]: type=3 code=0(0x0) val=0
+[G] evdev: ABS code=0 val=0
+[G] evdev[3]: type=3 code=16(0x10) val=0
+[G] evdev: ABS code=16 val=0
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up right -> 11
+[G] gamepad: nv-touch up @ (416,360) [dpad-right]
+[G] evdev[3]: type=3 code=0(0x0) val=1
+[G] evdev: ABS code=0 val=1
+[G] evdev[3]: type=3 code=16(0x10) val=1
+[G] evdev: ABS code=16 val=1
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x800 connected=1 evdev=4
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] gamepad: down right -> 11
+[G] gamepad: nv-touch down @ (416,360) [dpad-right]
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] evdev[3]: type=3 code=0(0x0) val=0
+[G] evdev: ABS code=0 val=0
+[G] evdev[3]: type=3 code=16(0x10) val=0
+[G] evdev: ABS code=16 val=0
+[G] evdev[3]: type=0 code=0(0x0) val=0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up right -> 11
+[G] gamepad: nv-touch up @ (416,360) [dpad-right]
+[G] gamepad_sample: btns=0x800 connected=1 evdev=4
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] gamepad: down right -> 11
+[G] gamepad: nv-touch down @ (416,360) [dpad-right]
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x4000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x4000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x4000 mask=0x0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up right -> 11
+[G] gamepad: nv-touch up @ (416,360) [dpad-right]
+[G] gamepad_sample: btns=0x400 connected=1 evdev=4
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=2 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=3 connected=1 buttons=0x1000 mask=0x0
+[G] gamepad: down left -> 10
+[G] gamepad: nv-touch down @ (224,360) [dpad-left]
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=0 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] GetGamepadButtons: pad=1 connected=1 buttons=0x1000 mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] jni_gamepad_button_mask: buttons=0x1000 -> mask=0x0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up left -> 10
+[G] gamepad: nv-touch up @ (224,360) [dpad-left]
+[G] evdev: KEY code=304(0x130) val=1 bit=0x1 => 0x1
+[G] gamepad_sample: btns=0x1 connected=1 evdev=4
+[G] gamepad: down south -> 0
+[G] swapBuffers: frame #300
+[G]   VmSize:	  874008 kB
+[G]   VmRSS:	  102820 kB
+[G] evdev: KEY code=304(0x130) val=0 bit=0x1 => 0x0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up south -> 0
+[G] fopen: "./GTASAsf10.b" mode=rb -> 0x7f901ab230 (#6)
+[G] fopen: "./GTASAsf10.b" mode=rb -> 0x7f901ab230 (#7)
+[G] fopen: remap FAILED for "./gta3.ini" (rc=-1)
+[G] fopen: "./gta3.ini" mode=rb -> (nil) (#8)
+[G] fopen: remap FAILED for "./MODELS/MINFO.BIN" (rc=-1)
+[G] fopen: "./MODELS/MINFO.BIN" mode=rb -> (nil) (#9)
+[G] fopen: remap FAILED for "./MODELS/MINFO.BIN" (rc=-1)
+[G] fopen: "./MODELS/MINFO.BIN" mode=wb -> (nil) (#10)
+[G] swapBuffers: frame #600
+[G]   VmSize:	  898676 kB
+[G]   VmRSS:	  152204 kB
+[G] sem_wait: sem=0x558f1c1500 (call #1) RETURNED 0
+[G] fopen: "./GTASAsf10.b" mode=rb -> 0x7f916e4510 (#11)
+[G] widget IsReleased: id=0xa1 (161) name="?"
+[G] touch helpers: m_pWidgets=0x7f9d418010 GetPad=0x7f9d021628 SetEnabled=0x7f9ceb90b0
+[G] widget IsReleased: id=0xa8 (168) name="?"
+[G] widget IsReleased: id=0x1f (31) name="hud_circle"
+[G] widget IsReleased: id=0x1d (29) name="hud_swapgun"
+[G] widget IsReleased: id=0x1c (28) name="hud_buy"
+[G] widget IsReleased: id=0x9f (159) name="circle"
+[G] widget IsReleased: id=0x29 (41) name="hud_right"
+[G] swapBuffers: frame #900
+[G]   VmSize:	 1151656 kB
+[G]   VmRSS:	  271316 kB
+[G] evdev: KEY code=304(0x130) val=1 bit=0x1 => 0x1
+[G] gamepad_sample: btns=0x1 connected=1 evdev=4
+[G] gamepad: down south -> 0
+[G] evdev: KEY code=304(0x130) val=0 bit=0x1 => 0x0
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up south -> 0
+[G] widget IsReleased: id=0x0 (0) name="hud_car"
+[G] evdev: KEY code=315(0x13b) val=1 bit=0x0 => 0x0
+[G] evdev: KEY code=315(0x13b) val=0 bit=0x0 => 0x0
+[G] evdev: KEY code=314(0x13a) val=1 bit=0x0 => 0x0
+[G] evdev: KEY code=314(0x13a) val=0 bit=0x0 => 0x0
+[G] gamepad_sample: btns=0x400 connected=1 evdev=4
+[G] gamepad: down left -> 10
+[G] gamepad: nv-touch down @ (224,360) [dpad-left]
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up left -> 10
+[G] gamepad: nv-touch up @ (224,360) [dpad-left]
+[G] gamepad_sample: btns=0x400 connected=1 evdev=4
+[G] gamepad: down left -> 10
+[G] gamepad: nv-touch down @ (224,360) [dpad-left]
+[G] gamepad_sample: btns=0x0 connected=1 evdev=4
+[G] gamepad: up left -> 10
+[G] gamepad: nv-touch up @ (224,360) [dpad-left]
+[G] gamepad_sample: btns=0x400 connected=1 evdev=4
+[G] gamepad: down left -> 10
+[G] gamepad: nv-touch down @ (224,360) [dpad-left]
+[G] evdev: KEY code=305(0x131) val=1 bit=0x2 => 0x402
+[G] gamepad_sample: btns=0x402 connected=1 evdev=4
+[G] gamepad: down east -> 1
+[G] evdev: KEY code=305(0x131) val=0 bit=0x2 => 0x400
+[G] gamepad_sample: btns=0x400 connected=1 evdev=4
+[G] gamepad: up east -> 1
+[G] gamepad: up left -> 10
+[G] gamepad: nv-touch up @ (224,360) [dpad-left]
+[G] gamepad: down up -> 8
+[G] gamepad: down dpad_up -> 12
+[G] gamepad: nv-touch down @ (320,360) [dpad-up]
+[G] gamepad: down left -> 10
+[G] gamepad: nv-touch down @ (224,360) [dpad-left]
+[G] gamepad: up up -> 8
+[G] gamepad: up left -> 10
+[G] gamepad: up dpad_up -> 12
+[G] gamepad: nv-touch up @ (224,360) [dpad-left]
+[G] gamepad: nv-touch up @ (320,360) [dpad-up]
+[G] evdev: KEY code=305(0x131) val=1 bit=0x2 => 0x2
+[G] gamepad: down east -> 1
+[G] evdev: KEY code=305(0x131) val=0 bit=0x2 => 0x0
+[G] gamepad: up east -> 1
+[G] gamepad: down left -> 10
+[G] gamepad: nv-touch down @ (224,360) [dpad-left]
+[G] evdev: KEY code=307(0x133) val=1 bit=0x8 => 0x408
+[G] gamepad: down north -> 3
+[G] gamepad: up left -> 10
+[G] gamepad: nv-touch up @ (224,360) [dpad-left]
+[G] evdev: KEY code=307(0x133) val=0 bit=0x8 => 0x0
+[G] evdev: KEY code=307(0x133) val=1 bit=0x8 => 0x8
+[G] evdev: KEY code=307(0x133) val=0 bit=0x8 => 0x0
+[G] evdev: KEY code=308(0x134) val=1 bit=0x4 => 0x4
+[G] evdev: KEY code=308(0x134) val=0 bit=0x4 => 0x0
+[G] evdev: KEY code=308(0x134) val=1 bit=0x4 => 0x4
+[G] evdev: KEY code=308(0x134) val=0 bit=0x4 => 0x0
+[G] swapBuffers: frame #1200
+[G]   VmSize:	 1521296 kB
+[G]   VmRSS:	  286932 kB
+[G] swapBuffers: frame #1500
+[G]   VmSize:	 1523956 kB
+[G]   VmRSS:	  292156 kB
+[G] widget IsReleased: id=0xb7 (183) name="?"
+[G] swapBuffers: frame #1800
+[G]   VmSize:	 1525248 kB
+[G]   VmRSS:	  295872 kB
+[G] swapBuffers: frame #2100
+[G]   VmSize:	 1526532 kB
+[G]   VmRSS:	  297824 kB
+[G] swapBuffers: frame #2400
+[G]   VmSize:	 1527044 kB
+[G]   VmRSS:	  298436 kB
