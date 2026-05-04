@@ -39,14 +39,19 @@ physical RG35XX SP buttons
 src/fix_dpad.py
      │  EVIOCGRAB exclusive on event1 + event2
      │  KEY_REMAP (raw → game-expected codes)
+     │  KBD_REMAP (Select/Start → keyboard uinput device, bypasses profile)
      │  D-pad keyboard → ABS_X/Y + ABS_HAT0X/Y
-     │  emits to a uinput device (becomes /dev/input/event3)
+     │  emits to two uinput devices:
+     │    event3  = Deeplay-keys  (gp=1 kbd=0) — gamepad
+     │    event4  = gtasa-kb      (gp=0 kbd=1) — keyboard (Select/Start)
      ▼
 launcher binary at $GAME_DIR/gtasa
-     │  reads event3 via its own [G] evdev reader
-     │  applies a hard-coded GTASA-PROFILE (matched by device name)
-     │  translates Linux code → bit → Android KEYCODE
-     │  calls JNI keyEvent → game CPad bits
+     │  reads event3 + event4 via its own [G] evdev reader
+     │  for event3 (gp=1): applies GTASA-PROFILE (matched by device name)
+     │    translates Linux code → CPad bit
+     │  for event4 (kbd=1): profile lookup also applies (NOT a separate JNI path)
+     │    KEY_ESC(1) → bit=0x20 → camera cycle   (confirmed gtasa-v22.log:710)
+     │    KEY_ENTER(28) → pause/menu              (confirmed v23)
      │  ALSO injects nv-touch via JNI touchEvent for D-pad → on-screen UI
      ▼
 GTA SA game (libGTASA.so via Vita-style harness)
@@ -85,7 +90,7 @@ The Select/Start mappings prevent a v12 collision bug where pressing Select fire
 
 ## Critical findings — do not re-investigate
 
-1. **Select/Start cannot be fixed from any file in this repo.** The launcher's profile DB has no entry for either, so any code we emit for them yields `bit=0x0` in `[G] evdev: KEY code=… val=… bit=0x… => 0x0`. Confirmed in both `logs/gtasa-v13.log` and `logs/gtasa-v15.log`. The `R36S` profile and the `R36S-fallback` profile are functionally identical for our purposes — both omit Select/Start.
+1. **Select/Start ARE fixed via the keyboard uinput device (v21+).** The launcher's GTASA-PROFILE table has no entries for BTN_SELECT(314) or BTN_START(315), so emitting those from the gamepad device yields `bit=0x0`. But the R36S profile *does* include keyboard codes that correspond to the R36S hardware's secondary keyboard device: `KEY_ESC(1)→0x20` (camera cycle) and `KEY_ENTER(28)→pause`. Fix: `fix_dpad.py` creates a second uinput device (gtasa-kb, kbd=1) and routes physical Select→KEY_ESC and Start→KEY_ENTER through it. Confirmed working in v21 (Select/camera) and v23 (Start/pause).
 
 2. **SDL_GAMECONTROLLERCONFIG is loaded but ignored for gamepad input.** `logs/gtasa-v15.log:422` shows `SDL_InitSubSystem(EVENTS only, no JOYSTICK)`. SDL_GameController requires SDL_INIT_JOYSTICK; without it, the SDL config string (which *does* contain `back:b9, start:b10, guide:b11`) never affects input. Editing `reference/gamecontrollerdb.txt` does nothing.
 
@@ -97,29 +102,19 @@ The Select/Start mappings prevent a v12 collision bug where pressing Select fire
 
 6. **Volume keys (114/115) on the gamepad device are intercepted by `EVIOCGRAB`, so the MuOS daemon can't see them.** v13+ handle them in-script via `amixer ±5%` calls instead of forwarding.
 
-## The remaining options for Select/Start
+## What `fix_dpad.py` handles (current state — v23 is complete)
 
-Listed roughly in order of effort:
+All originally broken buttons are now fixed:
 
-1. **Send the `ALL_KEYS` line to the launcher author** as `logs/gtasa-v15.log:161-162` instructs, asking for Select=310 / Start=311 (or BTN_SELECT/BTN_START) added to the R36S profile. The build tag `RG34-AB-letter+SDL-no-sigh v11` suggests an actively maintained codebase.
-
-2. **Find a newer launcher build** that already includes Select/Start in its profile.
-
-3. **Patch the launcher binary** at `$GAME_DIR/gtasa`. The `[GTASA-PROFILE]` strings are interned and findable; profile tables are likely a small lookup. Invasive but possible.
-
-4. **Add `nv-touch` widget mappings** (also requires patching the launcher) — the launcher already does this for D-pad; adding entries for `hud_pause` / camera widgets fired from gamepad codes 314/315 would route through the same JNI touch path.
-
-User does not currently want option 3 or 4 implemented in this repo.
-
-## What `fix_dpad.py` *can* still do (without launcher cooperation)
-
-Hotkeys whose action is something we execute in this script — those work fine:
-
-- `Function + Start` → `pkill gtasa`
-- `Function + Select` → `fbgrab` screenshot
-- `VolUp/VolDown` standalone → `amixer`
-
-User has been told that hotkeys *cannot* substitute for in-game Select/Start (the trigger is easy; the payload is the unsolvable part). If they ask again, refer them to that conversation rather than re-deriving.
+| Physical button | Action |
+|---|---|
+| Select (310) | Camera cycle (KEY_ESC → bit=0x20) |
+| Start (311) | Pause/menu (KEY_ENTER → pause CPad bit) |
+| L2 (314) | L2 in-game (→ BTN_TL2=312) |
+| R2 (315) | R2 in-game (→ BTN_TR2=313) |
+| Vol- (114) / Vol+ (115) | amixer ±5% via `_probe_mixer()` |
+| Function + Start | `pkill gtasa` |
+| Function + Select | `fbgrab` screenshot |
 
 Possible additions if requested: brightness, save state (if game supports SIGUSR1/2), bigger volume steps, mute toggle.
 
