@@ -18,7 +18,7 @@ gta-san-config/
 │   └── gamecontrollerdb.txt           ← upstream SDL DB (note: device uses customized copy)
 ├── logs/                              ← captured runtime logs
 │   ├── gtasa-v13.log                  ← run with fix_dpad v13
-│   └── gtasa-v15.log                  ← run with fix_dpad v15
+│   └── gtasa-v15.log                  ← run with fix_dpad v15 (profile + evdev analysis)
 ├── docs/                              ← reference images
 │   ├── r36s-control-map.png           ← R36S in-game control reference
 │   └── rg35xx-sp-layout.png           ← RG35XX SP physical layout
@@ -38,28 +38,35 @@ cp "src/Grand Theft Auto San Andreas.sh" "/mnt/union/ROMS/Ports/"
 
 Files in `reference/` come *from* the device and don't need to be copied back.
 
-To verify the remapper started: `cat /tmp/fix_dpad.ok` should print `v15`.
+To verify the remapper started: `cat /tmp/fix_dpad.ok` should print `v23`.
 Game log lands in `/mnt/union/ROMS/Ports/gtasa/gtasa.log`; remapper log in `/tmp/fix_dpad.log`.
 
-## Current button state
+## How it works
 
-After `fix_dpad.py v15`:
+`fix_dpad.py` grabs `/dev/input/event1` (gamepad buttons) and `/dev/input/event2` (D-pad as keyboard) exclusively, then emits two virtual uinput devices:
 
-| Button (RG35XX SP) | Phys code | Emitted to game | Launcher profile entry | Works in-game? |
-|---|---|---|---|---|
-| A | 304 | 304 | A=304 | ✅ Attack |
-| B | 305 | 305 | B=305 | ✅ Run/Sprint |
-| Y | 306 | 307 | Y=307 | ✅ Jump |
-| X | 307 | 308 | X=308 | ✅ Enter Vehicle |
-| L1 | 308 | 310 | L1=310 | ✅ Phone |
-| R1 | 309 | 311 | R1=311 | ✅ Brake/Target |
-| L2 | 314 | 312 | L2=312 | ✅ Change Weapon ← |
-| R2 | 315 | 313 | R2=313 | ✅ Change Weapon → |
-| D-pad | event2 KEY_UP/DOWN/LEFT/RIGHT | ABS_X/Y + ABS_HAT0X/Y | LX/LY axes | ✅ |
-| **Select** | **310** | **314 (BTN_SELECT)** | **— (no entry)** | ❌ Camera doesn't fire |
-| **Start** | **311** | **315 (BTN_START)** | **— (no entry)** | ❌ Pause doesn't fire |
-| Vol± | 114 / 115 | not forwarded; calls `amixer ±5%` | n/a | ✅ MuOS volume |
-| Function/Menu | 312 or 354 | blocked from game; used as hotkey modifier | n/a | (hotkey use only) |
+- **`Deeplay-keys`** (`event3`, gp=1) — gamepad device; matched by the launcher's R36S profile for A/B/X/Y/L1/R1/L2/R2 and D-pad axes
+- **`gtasa-kb`** (`event4`, kbd=1) — keyboard device; routes Select → `KEY_ESC` and Start → `KEY_ENTER`, which the launcher's R36S keyboard table maps to camera-cycle and pause
+
+The two-device split is required because the launcher's profile table has no entries for `BTN_SELECT(314)` or `BTN_START(315)` on the gamepad side — emitting them there returns `bit=0x0`.
+
+## Current button state (v23 — all buttons working)
+
+| Button (RG35XX SP) | Phys code | Emitted to game | Device | Launcher profile entry | Works in-game? |
+|---|---|---|---|---|---|
+| A | 304 | 304 | Deeplay-keys | A=304 | ✅ Attack |
+| B | 305 | 305 | Deeplay-keys | B=305 | ✅ Run/Sprint |
+| Y | 306 | 307 | Deeplay-keys | Y=307 | ✅ Jump |
+| X | 307 | 308 | Deeplay-keys | X=308 | ✅ Enter Vehicle |
+| L1 | 308 | 310 | Deeplay-keys | L1=310 | ✅ Phone |
+| R1 | 309 | 311 | Deeplay-keys | R1=311 | ✅ Brake/Target |
+| L2 | 314 | 312 | Deeplay-keys | L2=312 | ✅ Change Weapon ← |
+| R2 | 315 | 313 | Deeplay-keys | R2=313 | ✅ Change Weapon → |
+| D-pad | event2 KEY_UP/DOWN/LEFT/RIGHT | ABS_X/Y + ABS_HAT0X/Y | Deeplay-keys | LX/LY axes | ✅ Move |
+| **Select** | **310** | **KEY_ESC (1)** | **gtasa-kb** | **KEY_ESC → bit=0x20** | ✅ Camera cycle |
+| **Start** | **311** | **KEY_ENTER (28)** | **gtasa-kb** | **KEY_ENTER → pause** | ✅ Pause/menu |
+| Vol± | 114 / 115 | not forwarded; calls `amixer ±5%` | n/a | n/a | ✅ MuOS volume |
+| Function/Menu | 354 | blocked from game; used as hotkey modifier | n/a | n/a | (hotkey use only) |
 
 Hotkeys consumed by `fix_dpad`:
 
@@ -67,10 +74,10 @@ Hotkeys consumed by `fix_dpad`:
 - `Function + Select` → `fbgrab` screenshot to `/mnt/mmc/screenshots/`
 - `VolUp` / `VolDown` standalone → `amixer` system volume
 
-## The Select / Start problem
+## Why Select/Start needed a separate keyboard device
 
-Select and Start are the only buttons that don't reach the game. The cause is *not* in this repo — it's the launcher binary at `$GAME_DIR/gtasa` (build tag `RG34-AB-letter+SDL-no-sigh v11`). Its hard-coded `R36S` profile has entries for A/B/X/Y/L1/R1/L2/R2 only; codes 314/315 (or 310/311, or any other code) for Select/Start return `bit=0x0` from the launcher's evdev → CPad bridge.
+The launcher binary (`$GAME_DIR/gtasa`, build `RG34-AB-letter+SDL-no-sigh v11`) uses a hard-coded `R36S` profile. On real R36S hardware there is a secondary keyboard device; the profile maps `KEY_ESC(1)→0x20` (camera) and `KEY_ENTER(28)→pause` on the kbd side. `BTN_SELECT(314)` and `BTN_START(315)` on the gamepad side have no profile entry and return `bit=0x0`.
 
-Editing `gamecontrollerdb.txt`, `control.txt`, the `.sh`, or `fix_dpad.py` cannot fix this. SDL is initialized with `EVENTS only, no JOYSTICK` (`logs/gtasa-v15.log:422`), so the SDL controller config is loaded but never consulted for gamepad input.
+SDL is initialized with `EVENTS only, no JOYSTICK` (`logs/gtasa-v15.log:422`), so `gamecontrollerdb.txt` and `control.txt` are irrelevant for gamepad input. The keyboard uinput workaround is the only path that reaches the game without patching the launcher binary.
 
-See `CLAUDE.md` for the full pipeline trace, what was tried, and the remaining options (patch the launcher binary, request an updated build, or file the profile-addition request the launcher itself asks for in `gtasa-v15.log:161-162`).
+See `CLAUDE.md` for the full pipeline trace and prior investigation notes.
