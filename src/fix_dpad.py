@@ -15,7 +15,7 @@ import struct, time, sys, fcntl, select, os
 # Configuration
 # ============================================================================
 
-VERSION = 'v15'
+VERSION = 'v23'
 
 # Physical input devices to grab.
 SOURCE1 = '/dev/input/event1'   # gamepad keys
@@ -60,6 +60,24 @@ MENU_BTNS   = {312, 354}   # Function/Menu — block both, either is hotkey modi
 PHYS_START  = 311          # Function + Start  → quit game
 PHYS_SELECT = 310          # Function + Select → screenshot
 VOL_KEYS    = {114, 115}   # 114 = vol-, 115 = vol+ (handled via amixer)
+
+# Second uinput device — keyboard class (gp=0 kbd=1) so the launcher routes
+# these through its keyboard→Android-KEYCODE path rather than the GTASA-PROFILE
+# BTN table (which has no entry for Select/Start).
+# Confirmed from log:
+#   KEY_ESC   (1)  → bit=0x20 in R36S profile → camera toggle (confirmed v21)
+#   KEY_ENTER (28) → pause candidate (v23): on real R36S/ArkOS, START likely
+#                    emits KEY_ENTER from its secondary keyboard device, which
+#                    the launcher would map to the pause CPad bit.
+# KEY_ESC (1) in keybit satisfies launcher's "real keyboard" detection check.
+# KEY_UP (103) ensures kbd=1 classification.
+# Falls back to KEY_REMAP collision-avoidance if kbd uinput open fails.
+KBD_NAME  = b'gtasa-kb'
+KBD_KEYS  = [1, 28, 103]
+KBD_REMAP = {
+    310: 1,   # Select → KEY_ESC   (camera toggle, confirmed v21)
+    311: 28,  # Start  → KEY_ENTER (pause/menu — testing v23)
+}
 
 
 # ============================================================================
@@ -177,6 +195,41 @@ log('Out codes: A=304 B=305 X=307 Y=308 L1=310 R1=311 L2=312 R2=313 Sel=314 Star
 
 
 # ============================================================================
+# Create keyboard uinput device (Start/Select → Android KEYCODE path)
+# ============================================================================
+
+fdo_kbd = None
+for path in ['/dev/uinput', '/dev/input/uinput']:
+    try:
+        fdo_kbd = open(path, 'wb', buffering=0)
+        log(f'uinput_kbd:{path}')
+        break
+    except: pass
+if fdo_kbd is None:
+    log('WARNING: kbd uinput open failed — Start/Select use collision-avoidance fallback')
+else:
+    try:
+        fcntl.ioctl(fdo_kbd, UI_SET_EVBIT, EV_SYN)
+        fcntl.ioctl(fdo_kbd, UI_SET_EVBIT, EV_KEY)
+        for k in KBD_KEYS:
+            try: fcntl.ioctl(fdo_kbd, UI_SET_KEYBIT, k)
+            except: pass
+        fdo_kbd.write(struct.pack(
+            '80sHHHHI' + 'i'*(ABS_CNT*4),
+            KBD_NAME, bus, vendor, product, version, 0,
+            *([0] * (ABS_CNT*4))
+        ))
+        fcntl.ioctl(fdo_kbd, UI_DEV_CREATE)
+        time.sleep(0.2)
+        log('kbd device OK: Start→KEY_BACK(158) Select→KEY_MENU(139)')
+    except Exception as e:
+        log(f'WARNING: kbd device setup failed ({e}) — Start/Select use collision-avoidance fallback')
+        try: fdo_kbd.close()
+        except: pass
+        fdo_kbd = None
+
+
+# ============================================================================
 # Output helpers
 # ============================================================================
 
@@ -190,6 +243,12 @@ def syn():     emit(EV_SYN, 0, 0)
 def send_x(v): emit(EV_ABS, ABS_X, v); emit(EV_ABS, ABS_HAT0X, v); syn()
 def send_y(v): emit(EV_ABS, ABS_Y, v); emit(EV_ABS, ABS_HAT0Y, v); syn()
 
+def emit_kbd(c, v):
+    ts = time.time()
+    s = int(ts); u = int((ts - s) * 1e6)
+    fdo_kbd.write(ie.pack(s, u, EV_KEY, c, v))
+    fdo_kbd.write(ie.pack(s, u, EV_SYN, 0, 0))
+
 
 # ============================================================================
 # Hotkey actions
@@ -202,15 +261,27 @@ def do_screenshot():
     ret = os.system(f'fbgrab {path} 2>/dev/null')
     log(f'screenshot {path} ret={ret}')
 
+def _probe_mixer():
+    # Runs once at startup to find the real ALSA control name for this device.
+    # v15 daisy-chain silently failed when none of the hardcoded names matched.
+    for card in ['0', '1']:
+        for ctrl in ['Master', 'PCM', 'Headphone', 'Speaker', 'Digital',
+                     'DAC Playback Volume', 'Playback Volume']:
+            if os.system(f'amixer -c {card} sget "{ctrl}" >/dev/null 2>&1') == 0:
+                log(f'mixer: card={card} ctrl="{ctrl}"')
+                return card, ctrl
+    log('mixer: no control found — volume keys will not work')
+    return None, None
+
+_VOL_CARD, _VOL_CTRL = _probe_mixer()
+
+
 def do_volume(direction):
-    # Volume keys are intercepted by EVIOCGRAB so MuOS's daemon never sees
-    # them — call amixer here. Try common mixer names in order.
+    # Volume keys are intercepted by EVIOCGRAB so MuOS's daemon never sees them.
+    if _VOL_CTRL is None:
+        return
     sign = '+' if direction == 'up' else '-'
-    cmd = (f'amixer -q sset Master 5%{sign} 2>/dev/null'
-           f' || amixer -q sset PCM 5%{sign} 2>/dev/null'
-           f' || amixer -q sset Headphone 5%{sign} 2>/dev/null'
-           f' || amixer -q sset Speaker 5%{sign} 2>/dev/null')
-    os.system(cmd)
+    os.system(f'amixer -c {_VOL_CARD} -q sset "{_VOL_CTRL}" 5%{sign} 2>/dev/null')
     log(f'volume {direction}')
 
 def do_quit_game():
@@ -272,6 +343,15 @@ try:
                             do_volume('up' if code == 115 else 'down')
                         continue
 
+                    # Start/Select → kbd device (Android KEYCODE path).
+                    # If fdo_kbd unavailable, falls through to KEY_REMAP which
+                    # still has 310→314 / 311→315 for collision avoidance.
+                    if code in KBD_REMAP and fdo_kbd is not None:
+                        kc = KBD_REMAP[code]
+                        log(f'  KBD {code}→{kc}')
+                        emit_kbd(kc, val)
+                        continue
+
                     # Standard remap + forward.
                     nc = KEY_REMAP.get(code, code)
                     if nc != code:
@@ -291,12 +371,16 @@ try:
 except Exception as e:
     log(f'CRASH:{e}')
 finally:
-    # ---- Cleanup: ungrab + destroy virtual device + close fds ----
+    # ---- Cleanup: ungrab + destroy virtual devices + close fds ----
     for fd in [fd1, fd2]:
         try: fcntl.ioctl(fd, EVIOCGRAB, 0)
         except: pass
     try: fcntl.ioctl(fdo, UI_DEV_DESTROY)
     except: pass
+    if fdo_kbd is not None:
+        try: fcntl.ioctl(fdo_kbd, UI_DEV_DESTROY)
+        except: pass
+        fdo_kbd.close()
     fd1.close(); fd2.close(); fdo.close()
     log('exit')
     dbg.close()
